@@ -1,0 +1,81 @@
+# ------------------------------------
+# 1. Operating System / IDE / VS Code
+# ------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.vs/
+
+# ------------------------------------
+# 2. Node / VS Code Extension Files
+# ------------------------------------
+node_modules/
+out/
+dist/
+*.vsix
+.vscode-test/
+.vscode-test-web/
+*.log
+*.tmp
+
+# Ignore packaged extension output
+.vsix/
+
+# ------------------------------------
+# 3. Python Environments / Build Files
+# ------------------------------------
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg-info/
+build/
+dist/
+*.egg
+*.whl
+
+# ------------------------------------
+# 4. Python Sphinx Documentation Build
+# ------------------------------------
+docs/build/
+docs/_build/
+
+# ------------------------------------
+# 5. Database / Cache Files
+# ------------------------------------
+*.sqlite3
+chroma_db/
+
+# ------------------------------------
+# 6. Machine Learning Model Files
+# (Large binaries should NEVER be committed)
+# ------------------------------------
+*.bin
+*.gguf
+*.pt
+*.pth
+*.h5
+*.joblib
+*.pkl
+
+# ------------------------------------
+# 7. Temporary / Output Files
+# ------------------------------------
+output/
+*.csv
+*.txt
+*.tmp
+
+# ------------------------------------
+# 8. JetBrains / Other IDEs
+# ------------------------------------
+.idea/
+
+# ------------------------------------
+# 9. Extensions / Project Artifacts
+# ------------------------------------
+*.backup
+*.bak

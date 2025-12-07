@@ -1,0 +1,140 @@
+{
+  "name": "codeanalyzer-test",
+  "displayName": "CodeAnalyzer_Test",
+  "description": "a VS code extension which analyzes your python/ml code and detetcs code smells",
+  "version": "0.0.1",
+  "publisher": "dodoseni",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dodoseni/techdebt-analyser.git"
+  },
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "OnView: webapi-sidebar"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "Code Analyzer",
+      "properties": {
+        "codeanalyzer.deepseekApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your DeepSeek API Key",
+          "markdownDescription": "Get your API key from [DeepSeek Platform](https://platform.deepseek.com/api_keys). This is stored securely in your VS Code settings."
+        },
+        "codeanalyzer.qwenApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Qwen API Key",
+          "markdownDescription": "Get your API key from [Qwen Platform](https://dashscope.aliyun.com/). This is stored securely in your VS Code settings."
+        },
+        "codeanalyzer.claudeApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Claude API Key",
+          "markdownDescription": "Get your API key from [Anthropic Console](https://console.anthropic.com/). This is stored securely in your VS Code settings."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "webapi",
+          "title": "CodeAnalyzer_Test",
+          "icon": "media/chip.svg"
+        }
+      ]
+    },
+    "views": {
+      "webapi": [
+        {
+          "type": "webview",
+          "id": "webapi-sidebar",
+          "name": "Code Smeller ",
+          "icon": "media/chip.svg",
+          "contextualTitle": "Code Smeller",
+          "title": "webapi-sidebar",
+          "retainContextWhenHidden": true
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "webapi.start",
+        "title": "Hello API"
+      },
+      {
+        "command": "extension.analyzeCode",
+        "title": "Analyze Current File with Python"
+      },
+      {
+        "command": "chatResponse",
+        "title": "Chat Response"
+      },
+      {
+        "command": "codeanalyzer.newSession",
+        "title": "New Chat Session",
+        "category": "Code Analyzer"
+      },
+      {
+        "command": "codeanalyzer.listSessions",
+        "title": "Switch Chat Session",
+        "category": "Code Analyzer"
+      },
+      {
+        "command": "codeanalyzer.deleteSession",
+        "title": "Delete Chat Session",
+        "category": "Code Analyzer"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.9",
+    "@types/node": "^20.17.24",
+    "@types/vscode": "^1.99.1",
+    "@typescript-eslint/eslint-plugin": "^8.10.0",
+    "@typescript-eslint/parser": "^8.7.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^3.3.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.13.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.64.0",
+    "@dotenvx/dotenvx": "^1.48.4",
+    "child_process": "^1.0.2",
+    "chromadb": "^2.2.1",
+    "csv-parser": "^3.1.0",
+    "dotenv": "^17.2.1",
+    "ollama": "^0.5.14",
+    "openai": "^5.12.2",
+    "vscode-uri": "^3.1.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
